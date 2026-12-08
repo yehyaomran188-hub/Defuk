@@ -1,0 +1,6 @@
+{
+  "name": "ديفيك اي اي",
+  "description": "تطبيق شات ذكاء اصطناعي بالصوت المباشر والرسائل الصوتية والنصية مع تسجيل الدخول بحساب جوجل وحفظ المحادثات.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

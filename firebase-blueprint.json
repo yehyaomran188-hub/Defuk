@@ -1,0 +1,175 @@
+{
+  "entities": {
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Authenticated user profile and selected AI voice preferences.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Google account display name."
+        },
+        "email": {
+          "type": "string",
+          "description": "Google account email address."
+        },
+        "selectedVoiceId": {
+          "type": "string",
+          "description": "Selected AI voice profile ID."
+        },
+        "voiceSpeed": {
+          "type": "number",
+          "description": "Playback speech rate multiplier (0.5 to 2.0)."
+        },
+        "voicePitch": {
+          "type": "number",
+          "description": "Playback speech pitch multiplier (0.5 to 2.0)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "selectedVoiceId",
+        "voiceSpeed",
+        "voicePitch",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A saved chat or live voice conversation session between the user and Difek AI.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Conversation title."
+        },
+        "lastMessagePreview": {
+          "type": "string",
+          "description": "Preview of the most recent message."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["TEXT", "VOICE_NOTE", "LIVE_VOICE"],
+          "description": "Primary interaction mode of the conversation."
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Total number of messages in the conversation."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "lastMessagePreview",
+        "mode",
+        "messageCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A single message turn in a conversation with rating and input modality.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "conversationId": {
+          "type": "string",
+          "description": "Parent conversation document ID."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["USER", "MODEL"],
+          "description": "Sender role."
+        },
+        "content": {
+          "type": "string",
+          "description": "Message text or voice transcript/reply."
+        },
+        "inputType": {
+          "type": "string",
+          "enum": ["TEXT", "VOICE_NOTE", "LIVE_VOICE"],
+          "description": "How the turn was created."
+        },
+        "audioDurationSec": {
+          "type": "integer",
+          "description": "Recorded audio duration in seconds (0 for text)."
+        },
+        "rating": {
+          "type": "string",
+          "enum": ["NONE", "UP", "DOWN"],
+          "description": "User feedback rating for the AI response."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "conversationId",
+        "role",
+        "content",
+        "inputType",
+        "audioDurationSec",
+        "rating",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "User profile and voice settings scoped strictly to owner."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Saved user conversations with Difek AI."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Individual messages inside a saved conversation."
+    }
+  }
+}
